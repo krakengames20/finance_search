@@ -1,0 +1,4 @@
+import {db,json} from "@/lib/radar";
+import {budgetSnapshot,settings} from "@/lib/research-budget";
+export async function GET(){try{return json(await budgetSnapshot())}catch{return json({error:"Research controls unavailable"},503)}}
+export async function PATCH(request:Request){try{const input=await request.json() as {paused?:boolean,dailyCap?:number};await settings();if(typeof input.paused==="boolean")await db().prepare("UPDATE research_settings SET paused=? WHERE id=1").bind(input.paused?1:0).run();if(input.dailyCap!==undefined){if(!Number.isFinite(input.dailyCap)||input.dailyCap<.1||input.dailyCap>3)return json({error:"Set a daily cap between $0.10 and the authorized $3 maximum."},400);await db().prepare("UPDATE research_settings SET daily_cap=? WHERE id=1").bind(input.dailyCap).run()}return json(await budgetSnapshot())}catch{return json({error:"Could not save research controls"},500)}}

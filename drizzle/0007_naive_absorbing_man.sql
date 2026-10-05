@@ -1,0 +1,1 @@
+ALTER TABLE `node_evidence` ADD `attributes` text DEFAULT '{}' NOT NULL;

@@ -1,0 +1,1 @@
+ALTER TABLE `articles` ADD `publication_date_note` text DEFAULT '' NOT NULL;
